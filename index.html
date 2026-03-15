@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Source Code Security Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero panel">
+            <div class="hero-copy">
+                <p class="eyebrow">AI + Static Analysis</p>
+                <h1>AI Source Code Security Analyzer</h1>
+                <p class="hero-text">
+                    Review Python, JavaScript, and Java snippets for security risks with a lightweight web dashboard,
+                    machine learning classifier, and rule-based static analysis.
+                </p>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <span class="stat-value">3</span>
+                    <span class="stat-label">Supported Languages</span>
+                </div>
+                <div>
+                    <span class="stat-value">5</span>
+                    <span class="stat-label">Security Checks</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="workspace-grid">
+            <div class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">Code Input</p>
+                        <h2>Paste or upload source code</h2>
+                    </div>
+                    <span class="language-chip" id="languageChip">AUTO</span>
+                </div>
+
+                <form id="analysisForm" class="analysis-form">
+                    <label class="input-label" for="codeInput">Source Code</label>
+                    <textarea id="codeInput" name="code" placeholder="Paste source code here..."></textarea>
+
+                    <div class="form-toolbar">
+                        <label class="file-picker" for="fileInput">
+                            <span>Upload File</span>
+                            <input id="fileInput" name="file" type="file" accept=".py,.js,.java">
+                        </label>
+                        <div class="toolbar-copy">
+                            <p id="fileName">No file selected</p>
+                            <small>Supported formats: .py, .js, .java</small>
+                        </div>
+                        <button id="analyzeButton" type="submit">Analyze Code</button>
+                    </div>
+                </form>
+
+                <div class="preview-panel">
+                    <div class="section-heading compact">
+                        <div>
+                            <p class="section-label">Preview</p>
+                            <h2>Syntax-highlighted code</h2>
+                        </div>
+                    </div>
+                    <pre id="codePreview" class="code-preview"><code>// Your highlighted code preview will appear here.</code></pre>
+                </div>
+            </div>
+
+            <div class="panel results-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">Security Dashboard</p>
+                        <h2>Analysis results</h2>
+                    </div>
+                    <a id="reportLink" class="download-link hidden" href="#">Download Report</a>
+                </div>
+
+                <div id="statusBanner" class="status-banner neutral">
+                    Ready for analysis. Paste code or upload a file to begin.
+                </div>
+
+                <div id="summaryGrid" class="summary-grid">
+                    <article class="metric-card">
+                        <span class="metric-label">Risk Score</span>
+                        <strong class="metric-value">--</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-label">Severity</span>
+                        <strong class="metric-value">--</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-label">Issues</span>
+                        <strong class="metric-value">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-label">AI Confidence</span>
+                        <strong class="metric-value">--</strong>
+                    </article>
+                </div>
+
+                <section class="result-section">
+                    <div class="section-heading compact">
+                        <div>
+                            <p class="section-label">Findings</p>
+                            <h2>Detected vulnerabilities</h2>
+                        </div>
+                    </div>
+                    <div id="issuesList" class="issue-list">
+                        <div class="empty-state">No analysis has been run yet.</div>
+                    </div>
+                </section>
+
+                <section class="result-section">
+                    <div class="section-heading compact">
+                        <div>
+                            <p class="section-label">Recommendations</p>
+                            <h2>Security guidance</h2>
+                        </div>
+                    </div>
+                    <ul id="recommendationsList" class="recommendation-list">
+                        <li>Recommendations will appear after analysis.</li>
+                    </ul>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
